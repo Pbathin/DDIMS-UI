@@ -10,7 +10,9 @@ export function MembershipCard({ membership }: { membership: Membership }) {
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="truncate text-sm font-semibold text-foreground">{membership.organizationName}</h3>
+          <h3 className="truncate text-sm font-semibold text-foreground">
+            {membership.organizationName}
+          </h3>
           <StatusBadge status={membership.status} />
         </div>
         <p className="mt-0.5 text-xs text-muted-foreground">{membership.category}</p>

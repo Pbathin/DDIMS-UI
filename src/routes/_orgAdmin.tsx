@@ -1,11 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  LayoutDashboard,
-  UserCheck,
-  Users,
-  Building,
-  Megaphone,
-} from "lucide-react";
+import { LayoutDashboard, UserCheck, Users, Building, Megaphone } from "lucide-react";
 import { AdminShell, type AdminNavItem } from "@/components/AdminShell";
 
 const nav: ReadonlyArray<AdminNavItem> = [

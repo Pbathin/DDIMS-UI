@@ -13,15 +13,11 @@ export const Route = createFileRoute("/_app/settings")({
 const groups: { title: string; items: { icon: LucideIcon; label: string; hint?: string }[] }[] = [
   {
     title: "Preferences",
-    items: [
-      { icon: Bell, label: "Notifications", hint: "Coming soon" },
-    ],
+    items: [{ icon: Bell, label: "Notifications", hint: "Coming soon" }],
   },
   {
     title: "Security",
-    items: [
-      { icon: Shield, label: "Change password", hint: "Coming soon" },
-    ],
+    items: [{ icon: Shield, label: "Change password", hint: "Coming soon" }],
   },
   {
     title: "Support",
@@ -40,13 +36,21 @@ function SettingsPage() {
       <PageHeader title="Settings" back="/profile" />
       <div className="space-y-6 px-4 py-5">
         <section>
-          <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Appearance</h2>
+          <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Appearance
+          </h2>
           <div className="overflow-hidden rounded-xl border border-border bg-card">
             <div className="flex w-full items-center gap-3 px-4 py-4">
-              {isDark ? <Moon className="size-5 text-muted-foreground" /> : <Sun className="size-5 text-muted-foreground" />}
+              {isDark ? (
+                <Moon className="size-5 text-muted-foreground" />
+              ) : (
+                <Sun className="size-5 text-muted-foreground" />
+              )}
               <div className="flex-1">
                 <p className="text-sm font-medium text-foreground">Dark mode</p>
-                <p className="text-xs text-muted-foreground">Switch between light and dark themes</p>
+                <p className="text-xs text-muted-foreground">
+                  Switch between light and dark themes
+                </p>
               </div>
               <Switch checked={isDark} onCheckedChange={(c) => setTheme(c ? "dark" : "light")} />
             </div>
@@ -54,7 +58,9 @@ function SettingsPage() {
         </section>
         {groups.map((g) => (
           <section key={g.title}>
-            <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{g.title}</h2>
+            <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {g.title}
+            </h2>
             <div className="overflow-hidden rounded-xl border border-border bg-card">
               {g.items.map((it, i) => (
                 <button

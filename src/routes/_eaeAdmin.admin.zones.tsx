@@ -51,16 +51,26 @@ function ZonesPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => toast.info(`View ${z.name}`)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => toast.info(`View ${z.name}`)}
+                    >
                       <Eye className="size-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => toast.info(`Edit ${z.name}`)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => toast.info(`Edit ${z.name}`)}
+                    >
                       <Edit2 className="size-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => toast.success(`${z.active ? "Deactivated" : "Activated"} ${z.name}`)}
+                      onClick={() =>
+                        toast.success(`${z.active ? "Deactivated" : "Activated"} ${z.name}`)
+                      }
                     >
                       <Power className="size-4" />
                     </Button>

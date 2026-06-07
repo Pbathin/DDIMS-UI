@@ -103,7 +103,9 @@ function AnnouncementsPage() {
               </span>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
-              {a.publishedAt ? `Published ${new Date(a.publishedAt).toLocaleDateString()}` : "Not published"}
+              {a.publishedAt
+                ? `Published ${new Date(a.publishedAt).toLocaleDateString()}`
+                : "Not published"}
             </p>
             <p className="mt-2 line-clamp-3 text-sm text-foreground/80">{a.body}</p>
             <div className="mt-3 flex justify-end gap-1">
@@ -115,7 +117,12 @@ function AnnouncementsPage() {
               <Button variant="ghost" size="icon" onClick={() => toast.info(`Edit ${a.title}`)}>
                 <Edit2 className="size-4" />
               </Button>
-              <Button variant="ghost" size="icon" className="text-destructive" onClick={() => remove(a.id)}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-destructive"
+                onClick={() => remove(a.id)}
+              >
                 <Trash2 className="size-4" />
               </Button>
             </div>

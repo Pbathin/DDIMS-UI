@@ -26,17 +26,39 @@ function AdminDashboard() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <KpiCard label="Total Users" value={EAE_KPIS.totalUsers.toLocaleString()} icon={Users} />
         <KpiCard label="Organizations" value={EAE_KPIS.totalOrganizations} icon={Building2} />
-        <KpiCard label="Total Members" value={EAE_KPIS.totalMembers.toLocaleString()} icon={UserCheck} />
-        <KpiCard label="Pending Orgs" value={EAE_KPIS.pendingOrganizations} icon={Clock} tone="warning" />
-        <KpiCard label="Pending Members" value={EAE_KPIS.pendingMemberships} icon={Clock} tone="warning" />
-        <KpiCard label="Active Sessions" value={EAE_KPIS.activeSessions} icon={Activity} tone="success" />
+        <KpiCard
+          label="Total Members"
+          value={EAE_KPIS.totalMembers.toLocaleString()}
+          icon={UserCheck}
+        />
+        <KpiCard
+          label="Pending Orgs"
+          value={EAE_KPIS.pendingOrganizations}
+          icon={Clock}
+          tone="warning"
+        />
+        <KpiCard
+          label="Pending Members"
+          value={EAE_KPIS.pendingMemberships}
+          icon={Clock}
+          tone="warning"
+        />
+        <KpiCard
+          label="Active Sessions"
+          value={EAE_KPIS.activeSessions}
+          icon={Activity}
+          tone="success"
+        />
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <section className="rounded-xl border border-border bg-card p-4 lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">Pending organizations</h2>
-            <Link to="/admin/organizations" className="text-xs font-medium text-primary hover:underline">
+            <Link
+              to="/admin/organizations"
+              className="text-xs font-medium text-primary hover:underline"
+            >
               Review all <ArrowRight className="inline size-3" />
             </Link>
           </div>
@@ -87,14 +109,18 @@ function AdminDashboard() {
       <section className="mt-4 rounded-xl border border-border bg-card p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-foreground">Pending membership requests</h2>
-          <span className="text-xs text-muted-foreground">{PENDING_MEMBERSHIPS.length} pending</span>
+          <span className="text-xs text-muted-foreground">
+            {PENDING_MEMBERSHIPS.length} pending
+          </span>
         </div>
         <div className="divide-y divide-border">
           {PENDING_MEMBERSHIPS.slice(0, 5).map((m) => (
             <div key={m.id} className="flex items-center justify-between py-2.5 text-sm">
               <div className="min-w-0">
                 <p className="truncate font-medium">{m.memberName}</p>
-                <p className="truncate text-xs text-muted-foreground">{m.email} → {m.organization}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {m.email} → {m.organization}
+                </p>
               </div>
               <p className="text-xs text-muted-foreground">{m.requestedAt}</p>
             </div>

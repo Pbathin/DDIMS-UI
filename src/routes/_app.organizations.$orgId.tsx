@@ -19,7 +19,11 @@ function OrgDetailPage() {
   const { orgId } = Route.useParams();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const { data: org, isLoading, isError } = useQuery({
+  const {
+    data: org,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ["org", orgId],
     queryFn: () => mockApi.getOrganization(orgId),
   });
@@ -55,7 +59,11 @@ function OrgDetailPage() {
             <Skeleton className="h-24 rounded-xl" />
           </>
         ) : isError || !org ? (
-          <EmptyState icon={Building2} title="Organization not found" description="The organization you're looking for doesn't exist." />
+          <EmptyState
+            icon={Building2}
+            title="Organization not found"
+            description="The organization you're looking for doesn't exist."
+          />
         ) : (
           <>
             <div className="rounded-xl border border-border bg-card p-5">
@@ -77,7 +85,9 @@ function OrgDetailPage() {
 
             <div className="rounded-xl border border-border bg-card p-5">
               <h3 className="text-sm font-semibold text-foreground">About</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{org.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {org.description}
+              </p>
             </div>
 
             <div className="sticky bottom-24">

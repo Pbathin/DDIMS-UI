@@ -30,7 +30,11 @@ function MembersPage() {
         title="Member directory"
         description="Browse, search, filter and export members of your organization."
         actions={
-          <Button size="sm" variant="outline" onClick={() => toast.success("Member list exported (CSV)")}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => toast.success("Member list exported (CSV)")}
+          >
             <Download className="size-4" /> Export
           </Button>
         }

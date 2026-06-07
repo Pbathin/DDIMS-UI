@@ -79,10 +79,18 @@ function OrganizationsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap justify-end gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => toast.info(`View ${o.name}`)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => toast.info(`View ${o.name}`)}
+                    >
                       <Eye className="size-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => toast.info(`Edit ${o.name}`)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => toast.info(`Edit ${o.name}`)}
+                    >
                       <Edit2 className="size-4" />
                     </Button>
                     {o.status === "PENDING" && (
@@ -149,7 +157,12 @@ function StatusPill({ status }: { status: PendingOrganization["status"] }) {
     SUSPENDED: "bg-muted text-muted-foreground",
   } as const;
   return (
-    <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider", map[status])}>
+    <span
+      className={cn(
+        "rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+        map[status],
+      )}
+    >
       {status}
     </span>
   );

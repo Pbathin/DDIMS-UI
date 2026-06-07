@@ -22,13 +22,7 @@ interface AdminShellProps {
   children?: ReactNode;
 }
 
-export function AdminShell({
-  role,
-  loginPath,
-  brandTitle,
-  brandSubtitle,
-  nav,
-}: AdminShellProps) {
+export function AdminShell({ role, loginPath, brandTitle, brandSubtitle, nav }: AdminShellProps) {
   const { admin, hydrated, logout } = useAdminAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });

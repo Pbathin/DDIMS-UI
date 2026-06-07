@@ -14,20 +14,37 @@ function OrgAdminDashboard() {
     <div>
       <AdminPageHeader
         title="Dashboard"
-        description={admin?.organizationName ? `Managing ${admin.organizationName}` : "Manage your organization."}
+        description={
+          admin?.organizationName
+            ? `Managing ${admin.organizationName}`
+            : "Manage your organization."
+        }
       />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard label="Total Members" value={ORG_KPIS.totalMembers} icon={Users} />
-        <KpiCard label="Pending Requests" value={ORG_KPIS.pendingRequests} icon={Clock} tone="warning" />
+        <KpiCard
+          label="Pending Requests"
+          value={ORG_KPIS.pendingRequests}
+          icon={Clock}
+          tone="warning"
+        />
         <KpiCard label="Suspended Members" value={ORG_KPIS.suspendedMembers} icon={Pause} />
-        <KpiCard label="Announcements" value={ORG_KPIS.announcements} icon={Megaphone} tone="success" />
+        <KpiCard
+          label="Announcements"
+          value={ORG_KPIS.announcements}
+          icon={Megaphone}
+          tone="success"
+        />
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <section className="rounded-xl border border-border bg-card p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold">Pending requests</h2>
-            <Link to="/org-admin/memberships" className="text-xs font-medium text-primary hover:underline">
+            <Link
+              to="/org-admin/memberships"
+              className="text-xs font-medium text-primary hover:underline"
+            >
               Review <ArrowRight className="inline size-3" />
             </Link>
           </div>
@@ -47,7 +64,10 @@ function OrgAdminDashboard() {
         <section className="rounded-xl border border-border bg-card p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold">Recent announcements</h2>
-            <Link to="/org-admin/announcements" className="text-xs font-medium text-primary hover:underline">
+            <Link
+              to="/org-admin/announcements"
+              className="text-xs font-medium text-primary hover:underline"
+            >
               Manage <ArrowRight className="inline size-3" />
             </Link>
           </div>

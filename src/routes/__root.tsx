@@ -82,18 +82,51 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "EAE — Evangelistic Association of the East" },
-      { name: "description", content: "Arise, Shine! EAE serves through Welfare Homes, Education and the Syriac Orthodox Archdiocese since 1924." },
+      {
+        name: "description",
+        content:
+          "Arise, Shine! EAE serves through Welfare Homes, Education and the Syriac Orthodox Archdiocese since 1924.",
+      },
       { property: "og:title", content: "EAE — Evangelistic Association of the East" },
-      { property: "og:description", content: "Arise, Shine! EAE serves through Welfare Homes, Education and the Syriac Orthodox Archdiocese since 1924." },
+      {
+        property: "og:description",
+        content:
+          "Arise, Shine! EAE serves through Welfare Homes, Education and the Syriac Orthodox Archdiocese since 1924.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "EAE — Evangelistic Association of the East" },
-      { name: "twitter:description", content: "Arise, Shine! EAE serves through Welfare Homes, Education and the Syriac Orthodox Archdiocese since 1924." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d1c01e34-9ed2-4242-87a8-79ce8c5e29a7/id-preview-5cbb4b83--03d86bf7-9e15-49fd-b956-a7272c1c8b83.lovable.app-1780592954074.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d1c01e34-9ed2-4242-87a8-79ce8c5e29a7/id-preview-5cbb4b83--03d86bf7-9e15-49fd-b956-a7272c1c8b83.lovable.app-1780592954074.png" },
+      {
+        name: "twitter:description",
+        content:
+          "Arise, Shine! EAE serves through Welfare Homes, Education and the Syriac Orthodox Archdiocese since 1924.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d1c01e34-9ed2-4242-87a8-79ce8c5e29a7/id-preview-5cbb4b83--03d86bf7-9e15-49fd-b956-a7272c1c8b83.lovable.app-1780592954074.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d1c01e34-9ed2-4242-87a8-79ce8c5e29a7/id-preview-5cbb4b83--03d86bf7-9e15-49fd-b956-a7272c1c8b83.lovable.app-1780592954074.png",
+      },
     ],
     links: [
+      {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

@@ -25,7 +25,10 @@ const RANGES = [
 type RangeId = (typeof RANGES)[number]["id"];
 
 function FeedPage() {
-  const { data, isLoading } = useQuery({ queryKey: ["news-posts"], queryFn: () => mockApi.listNewsPosts() });
+  const { data, isLoading } = useQuery({
+    queryKey: ["news-posts"],
+    queryFn: () => mockApi.listNewsPosts(),
+  });
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("All");
   const [range, setRange] = useState<RangeId>("all");
@@ -34,7 +37,10 @@ function FeedPage() {
     const list = data ?? [];
     const cutoff = range === "all" ? 0 : Date.now() - Number(range) * 86400000;
     return list.filter((p) => {
-      const matchQ = !q || p.title.toLowerCase().includes(q.toLowerCase()) || p.excerpt.toLowerCase().includes(q.toLowerCase());
+      const matchQ =
+        !q ||
+        p.title.toLowerCase().includes(q.toLowerCase()) ||
+        p.excerpt.toLowerCase().includes(q.toLowerCase());
       const matchCat = cat === "All" || p.category === cat;
       const matchRange = range === "all" || new Date(p.publishedAt).getTime() >= cutoff;
       return matchQ && matchCat && matchRange;
@@ -98,10 +104,16 @@ function FeedPage() {
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <EmptyState icon={Newspaper} title="No posts found" description="Try adjusting your filters or search." />
+          <EmptyState
+            icon={Newspaper}
+            title="No posts found"
+            description="Try adjusting your filters or search."
+          />
         ) : (
           <div className="space-y-3">
-            {filtered.map((p) => <FeedCard key={p.id} post={p} />)}
+            {filtered.map((p) => (
+              <FeedCard key={p.id} post={p} />
+            ))}
           </div>
         )}
       </div>
@@ -116,7 +128,11 @@ function FeedCard({ post }: { post: NewsPost }) {
         <span>{post.category}</span>
         <span className="text-muted-foreground">·</span>
         <span className="text-muted-foreground normal-case tracking-normal">
-          {new Date(post.publishedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
+          {new Date(post.publishedAt).toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })}
         </span>
       </div>
       <h3 className="mt-1.5 text-sm font-semibold leading-snug text-foreground">{post.title}</h3>

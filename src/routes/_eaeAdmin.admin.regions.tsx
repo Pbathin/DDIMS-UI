@@ -54,16 +54,26 @@ function RegionsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => toast.info(`View ${r.name}`)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => toast.info(`View ${r.name}`)}
+                    >
                       <Eye className="size-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => toast.info(`Edit ${r.name}`)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => toast.info(`Edit ${r.name}`)}
+                    >
                       <Edit2 className="size-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => toast.success(`${r.active ? "Deactivated" : "Activated"} ${r.name}`)}
+                      onClick={() =>
+                        toast.success(`${r.active ? "Deactivated" : "Activated"} ${r.name}`)
+                      }
                     >
                       <Power className="size-4" />
                     </Button>

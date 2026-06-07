@@ -53,7 +53,9 @@ function SignupPage() {
       <form onSubmit={onSubmit} className="space-y-5 px-4 py-6">
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Join DDIMS</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Create your account in under a minute.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Create your account in under a minute.
+          </p>
         </div>
 
         {errors.form && (
@@ -64,7 +66,13 @@ function SignupPage() {
 
         <div className="space-y-2">
           <Label htmlFor="name">Full name</Label>
-          <Input id="name" value={form.name} onChange={(e) => update("name", e.target.value)} className="h-12 rounded-[10px]" placeholder="John Doe" />
+          <Input
+            id="name"
+            value={form.name}
+            onChange={(e) => update("name", e.target.value)}
+            className="h-12 rounded-[10px]"
+            placeholder="John Doe"
+          />
           {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
         </div>
 
@@ -83,13 +91,27 @@ function SignupPage() {
 
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className="h-12 rounded-[10px]" placeholder="you@example.com" />
+          <Input
+            id="email"
+            type="email"
+            value={form.email}
+            onChange={(e) => update("email", e.target.value)}
+            className="h-12 rounded-[10px]"
+            placeholder="you@example.com"
+          />
           {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
         </div>
 
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
-          <Input id="password" type="password" value={form.password} onChange={(e) => update("password", e.target.value)} className="h-12 rounded-[10px]" placeholder="Min 6 characters" />
+          <Input
+            id="password"
+            type="password"
+            value={form.password}
+            onChange={(e) => update("password", e.target.value)}
+            className="h-12 rounded-[10px]"
+            placeholder="Min 6 characters"
+          />
           {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
         </div>
 

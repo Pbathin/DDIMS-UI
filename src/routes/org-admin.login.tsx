@@ -64,9 +64,7 @@ function OrgAdminLoginPage() {
           </div>
         </div>
         <h1 className="text-xl font-semibold tracking-tight">Sign in</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Manage your organization and members.
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">Manage your organization and members.</p>
 
         <form onSubmit={onSubmit} className="mt-5 space-y-4">
           {error && (

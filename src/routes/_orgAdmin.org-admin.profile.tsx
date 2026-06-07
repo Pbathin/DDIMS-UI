@@ -39,7 +39,9 @@ function ProfilePage() {
             <Field label="Location" defaultValue="Piravom, Kerala" />
             <Field label="Established" defaultValue="1995" />
             <div className="sm:col-span-2">
-              <Label className="text-xs uppercase tracking-wider text-muted-foreground">About</Label>
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">
+                About
+              </Label>
               <Textarea
                 className="mt-1 min-h-24"
                 defaultValue="A haven of compassion offering personalized care, companionship, and a family-like environment for the elderly."
@@ -62,7 +64,12 @@ function ProfilePage() {
             <div className="mt-3 grid h-32 place-items-center rounded-lg border border-dashed border-border bg-muted/40 text-xs text-muted-foreground">
               No logo uploaded
             </div>
-            <Button variant="outline" size="sm" className="mt-3 w-full" onClick={() => toast.info("Upload logo — coming soon")}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3 w-full"
+              onClick={() => toast.info("Upload logo — coming soon")}
+            >
               <Upload className="size-4" /> Upload logo
             </Button>
           </div>
@@ -84,10 +91,7 @@ function ProfilePage() {
                 {visible ? "Public" : "Private"}
               </span>
               <span
-                className={cn(
-                  "relative h-5 w-9 rounded-full",
-                  visible ? "bg-primary" : "bg-muted",
-                )}
+                className={cn("relative h-5 w-9 rounded-full", visible ? "bg-primary" : "bg-muted")}
               >
                 <span
                   className={cn(

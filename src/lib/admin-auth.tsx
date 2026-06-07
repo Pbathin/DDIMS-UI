@@ -55,7 +55,9 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) setAdmin(JSON.parse(raw));
-    } catch {}
+    } catch (error) {
+      console.warn("Failed to hydrate admin auth state:", error);
+    }
     setHydrated(true);
   }, []);
 

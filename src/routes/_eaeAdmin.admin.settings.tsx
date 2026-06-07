@@ -51,7 +51,12 @@ function SettingsPage() {
 }
 
 function CategoriesPanel() {
-  const [items, setItems] = useState(["Church", "Chapel", "Educational Institution", "Welfare Home"]);
+  const [items, setItems] = useState([
+    "Church",
+    "Chapel",
+    "Educational Institution",
+    "Welfare Home",
+  ]);
   const [val, setVal] = useState("");
   return (
     <div>
@@ -65,7 +70,12 @@ function CategoriesPanel() {
         ))}
       </ul>
       <div className="mt-4 flex max-w-md gap-2">
-        <Input value={val} onChange={(e) => setVal(e.target.value)} placeholder="New category" className="h-9" />
+        <Input
+          value={val}
+          onChange={(e) => setVal(e.target.value)}
+          placeholder="New category"
+          className="h-9"
+        />
         <Button
           size="sm"
           onClick={() => {

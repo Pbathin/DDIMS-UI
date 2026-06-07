@@ -27,7 +27,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) setUser(JSON.parse(raw));
-    } catch {}
+    } catch (error) {
+      console.warn("Failed to hydrate user auth state:", error);
+    }
     setHydrated(true);
   }, []);
 

@@ -20,7 +20,11 @@ function MembershipsPage() {
 
   return (
     <div>
-      <PageHeader title="My Memberships" subtitle="Track your requests and status" back="/profile" />
+      <PageHeader
+        title="My Memberships"
+        subtitle="Track your requests and status"
+        back="/profile"
+      />
       <div className="px-4 py-4">
         {isLoading ? (
           <div className="space-y-3">

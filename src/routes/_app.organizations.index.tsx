@@ -15,7 +15,13 @@ export const Route = createFileRoute("/_app/organizations/")({
   component: OrgsPage,
 });
 
-const CATEGORIES: ("All" | OrgCategory)[] = ["All", "Church", "Chapel", "Educational Institution", "Welfare Home"];
+const CATEGORIES: ("All" | OrgCategory)[] = [
+  "All",
+  "Church",
+  "Chapel",
+  "Educational Institution",
+  "Welfare Home",
+];
 const SORTS = [
   { id: "name", label: "Name", icon: ArrowDownAZ },
   { id: "members", label: "Members", icon: UsersIcon },
@@ -36,7 +42,10 @@ function OrgsPage() {
     const list = data ?? [];
     const f = list.filter((o) => {
       const matchCat = cat === "All" || o.category === cat;
-      const matchQ = !q || o.name.toLowerCase().includes(q.toLowerCase()) || o.location.toLowerCase().includes(q.toLowerCase());
+      const matchQ =
+        !q ||
+        o.name.toLowerCase().includes(q.toLowerCase()) ||
+        o.location.toLowerCase().includes(q.toLowerCase());
       return matchCat && matchQ;
     });
     return [...f].sort((a, b) => {
@@ -79,7 +88,9 @@ function OrgsPage() {
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Sort</span>
+          <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Sort
+          </span>
           {SORTS.map((s) => {
             const Icon = s.icon;
             return (
@@ -113,7 +124,10 @@ function OrgsPage() {
             title="Couldn't load organizations"
             description="Something went wrong. Please try again."
             action={
-              <button onClick={() => refetch()} className="rounded-[10px] bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+              <button
+                onClick={() => refetch()}
+                className="rounded-[10px] bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+              >
                 Retry
               </button>
             }

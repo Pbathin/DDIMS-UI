@@ -16,7 +16,10 @@ export const Route = createFileRoute("/_app/profile")({
 function ProfilePage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const memberships = useQuery({ queryKey: ["my-memberships"], queryFn: () => mockApi.listMyMemberships() });
+  const memberships = useQuery({
+    queryKey: ["my-memberships"],
+    queryFn: () => mockApi.listMyMemberships(),
+  });
   const approved = memberships.data?.filter((m) => m.status === "APPROVED").length ?? 0;
   const pending = memberships.data?.filter((m) => m.status === "PENDING").length ?? 0;
 
@@ -45,7 +48,9 @@ function ProfilePage() {
             <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
               <BadgeCheck className="size-4 text-primary" /> My memberships
             </h2>
-            <Link to="/memberships" className="text-xs font-medium text-primary">View all</Link>
+            <Link to="/memberships" className="text-xs font-medium text-primary">
+              View all
+            </Link>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-border bg-card p-3">
@@ -98,7 +103,15 @@ function ProfilePage() {
   );
 }
 
-function InfoRow({ icon: Icon, label, value }: { icon: typeof Mail; label: string; value: string }) {
+function InfoRow({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof Mail;
+  label: string;
+  value: string;
+}) {
   return (
     <div className="flex items-center gap-3 px-4 py-4">
       <Icon className="size-5 text-muted-foreground" />

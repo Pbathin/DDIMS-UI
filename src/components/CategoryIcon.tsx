@@ -8,7 +8,13 @@ const map: Record<OrgCategory, LucideIcon> = {
   "Welfare Home": HeartHandshake,
 };
 
-export function CategoryIcon({ category, className }: { category: OrgCategory; className?: string }) {
+export function CategoryIcon({
+  category,
+  className,
+}: {
+  category: OrgCategory;
+  className?: string;
+}) {
   const Icon = map[category];
   return <Icon className={className} />;
 }

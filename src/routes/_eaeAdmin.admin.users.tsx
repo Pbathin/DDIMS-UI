@@ -32,7 +32,10 @@ function UsersPage() {
 
   return (
     <div>
-      <AdminPageHeader title="Users" description="Manage all platform users across organizations." />
+      <AdminPageHeader
+        title="Users"
+        description="Manage all platform users across organizations."
+      />
       <div className="mb-3 flex items-center gap-2">
         <div className="relative max-w-sm flex-1">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -66,7 +69,9 @@ function UsersPage() {
                   <p>{u.email}</p>
                   <p>{u.phone}</p>
                 </td>
-                <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">{u.organization}</td>
+                <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">
+                  {u.organization}
+                </td>
                 <td className="px-4 py-3 text-right tabular-nums">{u.memberships}</td>
                 <td className="px-4 py-3">
                   <span
@@ -82,11 +87,19 @@ function UsersPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => toast.info(`View ${u.name}`)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => toast.info(`View ${u.name}`)}
+                    >
                       <Eye className="size-4" />
                     </Button>
                     <Button variant="ghost" size="icon" onClick={() => toggle(u.id)}>
-                      {u.status === "ACTIVE" ? <Pause className="size-4" /> : <Play className="size-4" />}
+                      {u.status === "ACTIVE" ? (
+                        <Pause className="size-4" />
+                      ) : (
+                        <Play className="size-4" />
+                      )}
                     </Button>
                     <Button
                       variant="ghost"

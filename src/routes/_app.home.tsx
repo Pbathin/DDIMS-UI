@@ -27,8 +27,7 @@ function HomePage() {
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay"
           style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+            backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
             backgroundSize: "18px 18px",
           }}
         />
@@ -67,7 +66,10 @@ function HomePage() {
           <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
             <Newspaper className="size-4 text-primary" /> Latest news
           </h2>
-          <Link to="/feed" className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+          <Link
+            to="/feed"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary"
+          >
             See more <ArrowRight className="size-3.5" />
           </Link>
         </div>
@@ -79,7 +81,9 @@ function HomePage() {
           </div>
         ) : (
           <div className="space-y-3">
-            {topPosts.map((p) => <PostCard key={p.id} post={p} />)}
+            {topPosts.map((p) => (
+              <PostCard key={p.id} post={p} />
+            ))}
           </div>
         )}
       </section>
@@ -87,7 +91,10 @@ function HomePage() {
       <section className="px-4 pb-6">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-foreground">Featured organizations</h2>
-          <Link to="/organizations" className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+          <Link
+            to="/organizations"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary"
+          >
             See all <ArrowRight className="size-3.5" />
           </Link>
         </div>
@@ -113,7 +120,9 @@ function HeroStat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col">
       <span className="text-base font-semibold leading-none text-gold">{value}</span>
-      <span className="mt-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">{label}</span>
+      <span className="mt-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">
+        {label}
+      </span>
     </div>
   );
 }
@@ -125,7 +134,10 @@ function PostCard({ post }: { post: NewsPost }) {
         <span>{post.category}</span>
         <span className="text-muted-foreground">·</span>
         <span className="text-muted-foreground normal-case tracking-normal">
-          {new Date(post.publishedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+          {new Date(post.publishedAt).toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+          })}
         </span>
       </div>
       <h3 className="mt-1.5 text-sm font-semibold leading-snug text-foreground">{post.title}</h3>

@@ -64,9 +64,7 @@ function AdminLoginPage() {
           </div>
         </div>
         <h1 className="text-xl font-semibold tracking-tight">Sign in</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Authorized administrators only.
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">Authorized administrators only.</p>
 
         <form onSubmit={onSubmit} className="mt-5 space-y-4">
           {error && (
