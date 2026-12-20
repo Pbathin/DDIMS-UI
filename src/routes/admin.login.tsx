@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, redirect } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,18 +9,6 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({ meta: [{ title: "EAE Admin — Sign in" }] }),
-  beforeLoad: () => {
-    if (typeof window === "undefined") return;
-    try {
-      const raw = localStorage.getItem("ddims_admin_user");
-      if (raw) {
-        const u = JSON.parse(raw);
-        if (u?.role === "eae") throw redirect({ to: "/admin" });
-      }
-    } catch (e) {
-      if (e instanceof Error && e.name === "Redirect") throw e;
-    }
-  },
   component: AdminLoginPage,
 });
 
@@ -38,12 +26,12 @@ function AdminLoginPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!hydrated || loading || admin?.role === "eae") return;
     setLoading(true);
     setError(null);
     try {
       await login("eae", email, password);
       toast.success("Welcome back");
-      navigate({ to: "/admin", replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {
@@ -64,17 +52,23 @@ function AdminLoginPage() {
           </div>
         </div>
         <h1 className="text-xl font-semibold tracking-tight">Sign in</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Authorized administrators only.</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Demo console. Use synthetic credentials only.
+        </p>
 
         <form onSubmit={onSubmit} className="mt-5 space-y-4">
           {error && (
-            <div className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+            <div
+              role="alert"
+              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            >
               {error}
             </div>
           )}
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
+              disabled={!hydrated || loading || admin?.role === "eae"}
               id="email"
               type="email"
               value={email}
@@ -86,6 +80,7 @@ function AdminLoginPage() {
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
             <Input
+              disabled={!hydrated || loading || admin?.role === "eae"}
               id="password"
               type="password"
               value={password}
@@ -94,7 +89,11 @@ function AdminLoginPage() {
               autoComplete="current-password"
             />
           </div>
-          <Button type="submit" disabled={loading} className="h-10 w-full">
+          <Button
+            type="submit"
+            disabled={!hydrated || loading || admin?.role === "eae"}
+            className="h-10 w-full"
+          >
             {loading ? "Signing in…" : "Sign in"}
           </Button>
         </form>

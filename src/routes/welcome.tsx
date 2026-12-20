@@ -1,19 +1,21 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useAuth } from "@/lib/auth";
 import { BrandMark } from "@/components/Brand";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/welcome")({
   head: () => ({ meta: [{ title: "Welcome — EAE" }] }),
-  beforeLoad: () => {
-    if (typeof window !== "undefined") {
-      const raw = localStorage.getItem("ddims_user");
-      if (raw) throw redirect({ to: "/home" });
-    }
-  },
   component: WelcomePage,
 });
 
 function WelcomePage() {
+  const { hydrated, user } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (hydrated && user) void navigate({ to: "/home", replace: true });
+  }, [hydrated, user, navigate]);
   return (
     <div className="min-h-screen w-full bg-background lg:grid lg:grid-cols-2">
       {/* Desktop hero panel */}
@@ -69,10 +71,10 @@ function WelcomePage() {
             <Link to="/signup">Create an account</Link>
           </Button>
           <Link
-            to="/organizations"
+            to="/login"
             className="mt-2 text-center text-sm text-muted-foreground hover:text-foreground lg:text-left"
           >
-            Browse organizations as a guest
+            Sign in to browse organizations
           </Link>
           <div className="mt-4 flex items-center justify-center gap-3 text-xs text-muted-foreground lg:justify-start">
             <Link to="/admin/login" className="hover:text-foreground">
