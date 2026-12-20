@@ -12,5 +12,16 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  nitro: true,
+  // Separate local Node output; the normal build retains hosting auto-detection.
+  nitro:
+    process.env.DDIMS_LOCAL_PREVIEW === "1"
+      ? {
+          preset: "node-server",
+          output: {
+            dir: ".output/preview",
+            serverDir: ".output/preview/server",
+            publicDir: ".output/preview/public",
+          },
+        }
+      : true,
 });

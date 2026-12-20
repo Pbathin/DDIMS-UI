@@ -10,8 +10,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
-    const stored = (typeof window !== "undefined" &&
-      localStorage.getItem(STORAGE_KEY)) as Theme | null;
+    let stored: Theme | null = null;
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      if (value === "light" || value === "dark") stored = value;
+    } catch {
+      // Fall back to the device preference when storage is unavailable.
+    }
     const prefersDark =
       typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;
     const initial: Theme = stored ?? (prefersDark ? "dark" : "light");
@@ -24,7 +29,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const setTheme = (t: Theme) => {
-    localStorage.setItem(STORAGE_KEY, t);
+    try {
+      localStorage.setItem(STORAGE_KEY, t);
+    } catch {
+      // The current tab can still change theme.
+    }
     setThemeState(t);
   };
 

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { hasStrings, isRecord, persistDemoSession, readDemoSession } from "./demo-session";
 
 export type AdminRole = "eae" | "org";
 
@@ -38,6 +39,15 @@ const CREDENTIALS: Record<AdminRole, { email: string; password: string; user: Ad
 
 const KEY = "ddims_admin_user";
 
+function isAdminUser(value: unknown): value is AdminUser {
+  return (
+    isRecord(value) &&
+    hasStrings(value, ["id", "name", "email"]) &&
+    (value.role === "eae" ||
+      (value.role === "org" && hasStrings(value, ["organizationId", "organizationName"])))
+  );
+}
+
 interface AdminAuthContextValue {
   admin: AdminUser | null;
   hydrated: boolean;
@@ -52,19 +62,13 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setAdmin(JSON.parse(raw));
-    } catch (error) {
-      console.warn("Failed to hydrate admin auth state:", error);
-    }
+    setAdmin(readDemoSession(() => localStorage, KEY, isAdminUser));
     setHydrated(true);
   }, []);
 
   const persist = (u: AdminUser | null) => {
     setAdmin(u);
-    if (u) localStorage.setItem(KEY, JSON.stringify(u));
-    else localStorage.removeItem(KEY);
+    persistDemoSession(() => localStorage, KEY, u);
   };
 
   const value: AdminAuthContextValue = {

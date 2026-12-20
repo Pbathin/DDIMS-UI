@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, redirect } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,18 +9,6 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/org-admin/login")({
   head: () => ({ meta: [{ title: "Org Admin — Sign in" }] }),
-  beforeLoad: () => {
-    if (typeof window === "undefined") return;
-    try {
-      const raw = localStorage.getItem("ddims_admin_user");
-      if (raw) {
-        const u = JSON.parse(raw);
-        if (u?.role === "org") throw redirect({ to: "/org-admin" });
-      }
-    } catch (e) {
-      if (e instanceof Error && e.name === "Redirect") throw e;
-    }
-  },
   component: OrgAdminLoginPage,
 });
 
@@ -38,12 +26,12 @@ function OrgAdminLoginPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!hydrated || loading || admin?.role === "org") return;
     setLoading(true);
     setError(null);
     try {
       await login("org", email, password);
       toast.success("Welcome back");
-      navigate({ to: "/org-admin", replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {
@@ -68,13 +56,17 @@ function OrgAdminLoginPage() {
 
         <form onSubmit={onSubmit} className="mt-5 space-y-4">
           {error && (
-            <div className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+            <div
+              role="alert"
+              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            >
               {error}
             </div>
           )}
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
+              disabled={!hydrated || loading || admin?.role === "org"}
               id="email"
               type="email"
               value={email}
@@ -86,6 +78,7 @@ function OrgAdminLoginPage() {
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
             <Input
+              disabled={!hydrated || loading || admin?.role === "org"}
               id="password"
               type="password"
               value={password}
@@ -94,7 +87,11 @@ function OrgAdminLoginPage() {
               autoComplete="current-password"
             />
           </div>
-          <Button type="submit" disabled={loading} className="h-10 w-full">
+          <Button
+            type="submit"
+            disabled={!hydrated || loading || admin?.role === "org"}
+            className="h-10 w-full"
+          >
             {loading ? "Signing in…" : "Sign in"}
           </Button>
         </form>

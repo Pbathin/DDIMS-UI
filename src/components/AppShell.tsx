@@ -1,8 +1,10 @@
-import { Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Home, Building2, User, Settings, Newspaper, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandMark } from "@/components/Brand";
 import { ThemeToggle } from "@/lib/theme";
+import { useAuth } from "@/lib/auth";
+import { useEffect } from "react";
 
 const tabs = [
   { to: "/home", label: "Home", icon: Home },
@@ -19,6 +21,27 @@ const desktopNav = [
 
 export function AppShell() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { user, hydrated } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (hydrated && !user) {
+      void navigate({ to: "/welcome", replace: true });
+    }
+  }, [hydrated, user, navigate]);
+
+  // Never mount the protected outlet until the client demo session is restored.
+  // This also prevents protected content from being rendered during SSR.
+  if (!hydrated || !user) {
+    return (
+      <div
+        role="status"
+        className="grid min-h-screen place-items-center bg-background text-sm text-muted-foreground"
+      >
+        Loading…
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-background lg:max-w-none lg:flex-row">

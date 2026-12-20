@@ -1,5 +1,5 @@
-import { createFileRoute, Link, useNavigate, redirect } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,20 +8,19 @@ import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({ meta: [{ title: "Create account — DDIMS" }] }),
-  beforeLoad: () => {
-    if (typeof window !== "undefined" && localStorage.getItem("ddims_user")) {
-      throw redirect({ to: "/home" });
-    }
-  },
   component: SignupPage,
 });
 
 function SignupPage() {
-  const { signup } = useAuth();
+  const { signup, user, hydrated } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", phone: "", email: "", password: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (hydrated && user) void navigate({ to: "/home", replace: true });
+  }, [hydrated, user, navigate]);
 
   function update<K extends keyof typeof form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -29,6 +28,7 @@ function SignupPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!hydrated || loading || user) return;
     const next: Record<string, string> = {};
     if (form.name.trim().length < 2) next.name = "Please enter your full name.";
     if (!/^\d{10}$/.test(form.phone)) next.phone = "Enter a valid 10-digit phone number.";
@@ -39,7 +39,6 @@ function SignupPage() {
     setLoading(true);
     try {
       await signup(form);
-      navigate({ to: "/home", replace: true });
     } catch (err) {
       setErrors({ form: err instanceof Error ? err.message : "Signup failed" });
     } finally {
@@ -59,7 +58,10 @@ function SignupPage() {
         </div>
 
         {errors.form && (
-          <div className="rounded-[10px] border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          <div
+            role="alert"
+            className="rounded-[10px] border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          >
             {errors.form}
           </div>
         )}
@@ -67,6 +69,7 @@ function SignupPage() {
         <div className="space-y-2">
           <Label htmlFor="name">Full name</Label>
           <Input
+            disabled={!hydrated || loading || !!user}
             id="name"
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
@@ -79,6 +82,7 @@ function SignupPage() {
         <div className="space-y-2">
           <Label htmlFor="phone">Phone number</Label>
           <Input
+            disabled={!hydrated || loading || !!user}
             id="phone"
             inputMode="numeric"
             value={form.phone}
@@ -92,6 +96,7 @@ function SignupPage() {
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
           <Input
+            disabled={!hydrated || loading || !!user}
             id="email"
             type="email"
             value={form.email}
@@ -105,6 +110,7 @@ function SignupPage() {
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
           <Input
+            disabled={!hydrated || loading || !!user}
             id="password"
             type="password"
             value={form.password}
@@ -115,7 +121,11 @@ function SignupPage() {
           {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
         </div>
 
-        <Button type="submit" disabled={loading} className="h-12 w-full rounded-[10px] text-base">
+        <Button
+          type="submit"
+          disabled={!hydrated || loading || !!user}
+          className="h-12 w-full rounded-[10px] text-base"
+        >
           {loading ? "Creating account…" : "Create account"}
         </Button>
 

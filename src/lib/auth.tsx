@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { hasStrings, isRecord, persistDemoSession, readDemoSession } from "./demo-session";
 
 export interface User {
   id: string;
@@ -19,24 +20,22 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 const KEY = "ddims_user";
 
+function isUser(value: unknown): value is User {
+  return isRecord(value) && hasStrings(value, ["id", "name", "phone", "email"]);
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setUser(JSON.parse(raw));
-    } catch (error) {
-      console.warn("Failed to hydrate user auth state:", error);
-    }
+    setUser(readDemoSession(() => localStorage, KEY, isUser));
     setHydrated(true);
   }, []);
 
   const persist = (u: User | null) => {
     setUser(u);
-    if (u) localStorage.setItem(KEY, JSON.stringify(u));
-    else localStorage.removeItem(KEY);
+    persistDemoSession(() => localStorage, KEY, u);
   };
 
   const value: AuthContextValue = {
@@ -44,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     hydrated,
     async login(phone, password) {
       await new Promise((r) => setTimeout(r, 500));
-      if (!phone || password.length < 6) throw new Error("Invalid credentials");
+      if (!/^\d{10}$/.test(phone) || password.length < 6) throw new Error("Invalid credentials");
       persist({ id: "user-1", name: "John Doe", phone, email: "john@example.com" });
     },
     async signup(data) {
